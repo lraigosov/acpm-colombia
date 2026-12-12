@@ -1,0 +1,14 @@
+test_fleet (test_model.ModelTests.test_fleet) ... ok
+test_household (test_model.ModelTests.test_household) ... ok
+test_inflation (test_model.ModelTests.test_inflation) ... ok
+test_invalid (test_model.ModelTests.test_invalid) ... ok
+test_neutral (test_model.ModelTests.test_neutral) ... ok
+test_operating (test_model.ModelTests.test_operating) ... ok
+test_price (test_model.ModelTests.test_price) ... ok
+test_zero (test_model.ModelTests.test_zero) ... ok
+test_pipeline_reproducible (test_pipeline.PipelineTests.test_pipeline_reproducible) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.006s
+
+OK

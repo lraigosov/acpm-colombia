@@ -1,0 +1,44 @@
+{
+  "cutoff": "2026-12-10",
+  "status": "escenario hipotético; no pronóstico",
+  "base_cop_gallon": 11320,
+  "target_cop_gallon": 16000,
+  "price_increase_cop": 4680,
+  "price_change_pct": 41.342756183745585,
+  "operating_change_pct": 16.537102473498237,
+  "operating_change_10pct_efficiency_pct": 10.883392226148416,
+  "break_even_fuel_saving_pct": 29.25,
+  "corfi_linear_pp": 0.5085159010600707,
+  "press_low_pp": 1.0295999999999998,
+  "press_high_pp": 1.404,
+  "corfi_reported_closure_pp": 0.53,
+  "corfi_reported_horizon_months": 18,
+  "fleet_illustrative": {
+    "monthly_fuel_before_cop": 5660000,
+    "monthly_fuel_target_no_efficiency_cop": 8000000,
+    "monthly_fuel_target_efficiency_cop": 7200000.0,
+    "monthly_fuel_increase_vs_base_cop": 1540000.0,
+    "monthly_net_saving_vs_no_efficiency_cop": 800000.0,
+    "simple_payback_months": 25.0,
+    "gallons_per_1000_tonne_km_before": 5.0,
+    "gallons_per_1000_tonne_km_after": 4.5
+  },
+  "inputs_sha256": {
+    "config": "2a52040301b5752e6cf80370a840044f6ed73d28456507456c463ffdc8b03c9a",
+    "ipc_weights.csv": "b8afe567399e2db97f7ba06318f26ca54812e4024e0b566a2b56453655395a7b",
+    "creg_prices.csv": "8c253f7aa67bb9996de4a4dd2ded5e6f6f8890d0c1a2ec692f9a4b88fc5d226c"
+  },
+  "creg_simple_average_cop": 11320.461538461539,
+  "household_example": {
+    "moderate": {
+      "price_level_change_pct": 1.925,
+      "monthly_extra_cop": 38500.0,
+      "annualized_extra_cop": 462000.0
+    },
+    "adverse": {
+      "price_level_change_pct": 3.55,
+      "monthly_extra_cop": 71000.0,
+      "annualized_extra_cop": 852000.0
+    }
+  }
+}

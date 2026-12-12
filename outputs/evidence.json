@@ -1,0 +1,42 @@
+{
+  "creg_prices": {
+    "class": "official_observed_reference",
+    "source_id": "S01",
+    "limitation": "Referencia de 13 ciudades; no promedio nacional ponderado por ventas"
+  },
+  "ipc_weights": {
+    "class": "official_methodological_weight",
+    "source_id": "S03",
+    "limitation": "Ponderadores metodológicos de 2019; no gasto individual actual"
+  },
+  "ictc_fuel_group": {
+    "class": "official_methodological_weight",
+    "source_id": "S05",
+    "limitation": "Incluye ACPM, gasolina y gas natural"
+  },
+  "target_price": {
+    "class": "hypothetical_scenario",
+    "source_id": "S02"
+  },
+  "fuel_share": {
+    "class": "secondary_estimate_and_user_assumption",
+    "source_id": "S02"
+  },
+  "inflation_coefficients": {
+    "class": "secondary_estimate",
+    "source_id": "S02/S04",
+    "limitation": "Sin modelos originales ni intervalos de confianza"
+  },
+  "household_shocks": {
+    "class": "user_assumption",
+    "source_id": "config"
+  },
+  "fleet_and_freight_parameters": {
+    "class": "user_assumption",
+    "source_id": "config"
+  },
+  "calculated_outputs": {
+    "class": "deterministic_scenario_result",
+    "limitation": "Resultados condicionales a los supuestos; no estimaciones causales"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "cutoff": "2026-12-10",
+  "diesel": {"base_cop_gallon": 11320, "target_cop_gallon": 16000, "fuel_share": 0.40, "fuel_savings_rates": [0, 0.05, 0.10, 0.15, 0.20, 0.30], "price_grid_cop": [11320, 12000, 13000, 14000, 15000, 16000, 17000, 18000]},
+  "inflation": {"corfi_pp_per_percent": 0.0123, "corfi_reported_closure_pp": 0.53, "corfi_reported_horizon_months": 18, "press_pp_per_1000_low": 0.22, "press_pp_per_1000_high": 0.30, "legacy_rounded_pp": [0.5, 1.4]},
+  "household": {"monthly_budget_cop": 2000000, "budget_grid_cop": [1000000, 2000000, 3000000, 5000000], "example_weights": {"food": 0.30, "transport": 0.15, "other": 0.55}, "price_shocks": {"moderate": {"food": 0.03, "transport": 0.05, "other": 0.005}, "adverse": {"food": 0.05, "transport": 0.10, "other": 0.01}}},
+  "fleet": {"monthly_gallons": 500, "monthly_tonne_km": 100000, "investment_cop": 20000000, "efficiency_rate": 0.10, "extra_monthly_maintenance_cop": 0},
+  "freight": {"logistic_price_shares": [0.05, 0.10, 0.20, 0.30], "pass_through_rates": [0.25, 0.5, 1.0]},
+  "sensitivity": {"fuel_shares": [0.30, 0.40, 0.50]}
+}

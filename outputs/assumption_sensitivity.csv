@@ -1,0 +1,9 @@
+indicator,input_name,input_value,result,evidence,source_id
+operating_change_pct,fuel_share,0.3,12.40282686,assumption,config
+operating_change_pct,fuel_share,0.4,16.53710247,assumption,config
+operating_change_pct,fuel_share,0.5,20.67137809,assumption,config
+inflation_impact_pp,coefficient_pp_per_1000_cop,0.22,1.0296,secondary_extrapolation,S02
+inflation_impact_pp,coefficient_pp_per_1000_cop,0.3,1.404,secondary_extrapolation,S02
+inflation_impact_pp,coefficient_pp_per_percent,0.0123,0.5085159,secondary_extrapolation,S04
+household_extra_cop_month,basket_shock_scenario,moderate,38500.0,assumption,config
+household_extra_cop_month,basket_shock_scenario,adverse,71000.0,assumption,config
