@@ -1,3 +1,13 @@
+test_reproducible_scenario_does_not_claim_empirical_impact (test_audit.AuditTests.test_reproducible_scenario_does_not_claim_empirical_impact) ... ok
+test_diesel_share_is_explicit_assumption (test_empirical.EmpiricalTests.test_diesel_share_is_explicit_assumption) ... ok
+test_fixed_sector_price_propagation (test_empirical.EmpiricalTests.test_fixed_sector_price_propagation) ... ok
+test_mip_exposure_is_accounting_share (test_empirical.EmpiricalTests.test_mip_exposure_is_accounting_share) ... ok
+test_structure_check_does_not_enable_model (test_empirical.EmpiricalTests.test_structure_check_does_not_enable_model) ... ok
+test_weighted_quantile (test_empirical.EmpiricalTests.test_weighted_quantile) ... ok
+test_rejects_quantity_field_as_article (test_enph_microdata.EnphDictionaryTests.test_rejects_quantity_field_as_article) ... ok
+test_gross_obligation_reduction (test_fiscal.FiscalTests.test_gross_obligation_reduction) ... ok
+test_invalid_inputs (test_fiscal.FiscalTests.test_invalid_inputs) ... ok
+test_target_above_parity (test_fiscal.FiscalTests.test_target_above_parity) ... ok
 test_fleet (test_model.ModelTests.test_fleet) ... ok
 test_household (test_model.ModelTests.test_household) ... ok
 test_inflation (test_model.ModelTests.test_inflation) ... ok
@@ -6,9 +16,18 @@ test_neutral (test_model.ModelTests.test_neutral) ... ok
 test_operating (test_model.ModelTests.test_operating) ... ok
 test_price (test_model.ModelTests.test_price) ... ok
 test_zero (test_model.ModelTests.test_zero) ... ok
+test_alternative_scenario (test_pipeline.PipelineTests.test_alternative_scenario) ... ok
+test_evidence_and_sensitivity_are_explicit (test_pipeline.PipelineTests.test_evidence_and_sensitivity_are_explicit) ... ok
+test_invalid_input_does_not_write_results (test_pipeline.PipelineTests.test_invalid_input_does_not_write_results) ... ok
 test_pipeline_reproducible (test_pipeline.PipelineTests.test_pipeline_reproducible) ... ok
+test_source_average_uses_data_not_config_price (test_pipeline.PipelineTests.test_source_average_uses_data_not_config_price) ... ok
+test_creg_selects_latest_dated_table (test_sources.SourceTests.test_creg_selects_latest_dated_table) ... ok
+test_failed_refresh_preserves_existing_data (test_sources.SourceTests.test_failed_refresh_preserves_existing_data) ... ok
+test_parse_creg (test_sources.SourceTests.test_parse_creg) ... ok
+test_parse_dane (test_sources.SourceTests.test_parse_dane) ... ok
+test_parse_ictc_group_weights (test_sources.SourceTests.test_parse_ictc_group_weights) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.006s
+Ran 28 tests in 0.304s
 
 OK

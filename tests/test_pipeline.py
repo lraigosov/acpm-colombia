@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 import json
+import csv
 from pathlib import Path
 from acpm.__main__ import run, ROOT
 
@@ -60,3 +61,6 @@ class PipelineTests(unittest.TestCase):
             rows = (out/'assumption_sensitivity.csv').read_text(encoding='utf-8')
             self.assertIn('secondary_extrapolation', rows)
             self.assertIn('fuel_share', rows)
+            with (out/'assumption_sensitivity.csv').open(encoding='utf-8', newline='') as stream:
+                historical = next(row for row in csv.DictReader(stream) if row['source_id'] == 'S08')
+            self.assertAlmostEqual(float(historical['result']), 4680*.3/1904)

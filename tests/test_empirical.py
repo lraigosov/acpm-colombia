@@ -2,7 +2,7 @@ import json
 import unittest
 from io import BytesIO
 from acpm.empirical import inspect
-from acpm.mip import exposure, propagate_fixed_price
+from acpm.mip import exposure, propagate_fixed_price, diesel_to_sector_shock
 from acpm.enph import weighted_quantile
 
 
@@ -60,3 +60,8 @@ class EmpiricalTests(unittest.TestCase):
         self.assertGreater(iterations, 0)
         with self.assertRaises(ValueError):
             propagate_fixed_price(['A', 'B'], [[0, .2], [.5, 0]], 'C', .1)
+
+    def test_diesel_share_is_explicit_assumption(self):
+        self.assertEqual(diesel_to_sector_shock(40, .25), 10)
+        with self.assertRaises(ValueError):
+            diesel_to_sector_shock(40, 1.1)

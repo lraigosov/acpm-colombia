@@ -27,6 +27,11 @@
     "source_id": "S02/S04",
     "limitation": "Sin modelos originales ni intervalos de confianza"
   },
+  "mhcp_2024_impact": {
+    "class": "official_historical_context",
+    "source_id": "S08",
+    "limitation": "Otra medida y horizonte; extrapolación ilustrativa, no validación del escenario 2026"
+  },
   "household_shocks": {
     "class": "user_assumption",
     "source_id": "config"

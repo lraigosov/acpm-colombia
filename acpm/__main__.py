@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def write_csv(path, rows):
     with path.open('w', encoding='utf-8', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows([{k: round(v, 8) if isinstance(v, float) else v for k, v in r.items()} for r in rows])
 
@@ -44,6 +44,8 @@ def validate_inputs(c, data):
                             i['press_pp_per_1000_low'], i['press_pp_per_1000_high'])
     nonnegative(i['corfi_reported_closure_pp'], 'efecto reportado')
     positive(i['corfi_reported_horizon_months'], 'horizonte reportado')
+    nonnegative(i['mhcp_2024_reported_pp'], 'efecto MHCP 2024')
+    positive(i['mhcp_2024_price_change_cop'], 'ajuste MHCP 2024')
     if len(i['legacy_rounded_pp']) != 2:
         raise ValueError('se requieren dos efectos redondeados')
     for effect in i['legacy_rounded_pp']:
@@ -76,7 +78,7 @@ def validate_inputs(c, data):
     return cities, groups
 
 
-def run(config, data, out, source_average=False):
+def run(config, data, out, source_average=False, enph_annex=None):
     c = json.loads(config.read_text(encoding='utf-8'))
     city_rows, ipc_rows = validate_inputs(c, data)
     d, i, h, fl = (c[k] for k in ('diesel', 'inflation', 'household', 'fleet'))
@@ -136,6 +138,15 @@ def run(config, data, out, source_average=False):
     for r in ipc_rows:
         food, transport = float(r['food_pct'])/100, float(r['transport_pct'])/100
         groups[r['group']] = {'food': food, 'transport': transport, 'other': 1-food-transport}
+    if enph_annex is not None:
+        from .enph_annex import verify
+        verify(enph_annex)
+        for r in read_csv(enph_annex/'enph_category_weights.csv'):
+            food, transport = float(r['food_pct'])/100, float(r['transport_pct'])/100
+            groups['ENPH 2016-2017: '+r['area']] = {
+                'food': food, 'transport': transport, 'other': 1-food-transport}
+        summary['enph_annex_sha256'] = sha(enph_annex/'enph_category_weights.csv')
+        summary['enph_annex_use'] = 'ponderaciones históricas de gasto corriente; shocks de precios hipotéticos'
     detailed = []
     for b in sorted(set(h['budget_grid_cop']+[h['monthly_budget_cop']])):
         for group, weights in groups.items():
@@ -158,6 +169,10 @@ def run(config, data, out, source_average=False):
                             input_value=i['corfi_pp_per_percent'],
                             result=100*price_change(p0,p1)*i['corfi_pp_per_percent'],
                             evidence='secondary_extrapolation', source_id='S04'))
+    sensitivity.append(dict(indicator='inflation_impact_pp', input_name='mhcp_2024_context_pp_per_1000_cop',
+                            input_value=i['mhcp_2024_reported_pp']*1000/i['mhcp_2024_price_change_cop'],
+                            result=(p1-p0)*i['mhcp_2024_reported_pp']/i['mhcp_2024_price_change_cop'],
+                            evidence='official_historical_context_not_comparable', source_id='S08'))
     for scenario, shocks in h['price_shocks'].items():
         sensitivity.append(dict(indicator='household_extra_cop_month', input_name='basket_shock_scenario',
                                 input_value=scenario,
@@ -175,11 +190,17 @@ def run(config, data, out, source_average=False):
         'fuel_share': {'class': 'secondary_estimate_and_user_assumption', 'source_id': 'S02'},
         'inflation_coefficients': {'class': 'secondary_estimate', 'source_id': 'S02/S04',
                                    'limitation': 'Sin modelos originales ni intervalos de confianza'},
+        'mhcp_2024_impact': {'class': 'official_historical_context', 'source_id': 'S08',
+                             'limitation': 'Otra medida y horizonte; extrapolación ilustrativa, no validación del escenario 2026'},
         'household_shocks': {'class': 'user_assumption', 'source_id': 'config'},
         'fleet_and_freight_parameters': {'class': 'user_assumption', 'source_id': 'config'},
         'calculated_outputs': {'class': 'deterministic_scenario_result',
                                'limitation': 'Resultados condicionales a los supuestos; no estimaciones causales'}
     }
+    if enph_annex is not None:
+        evidence['enph_annex_weights'] = {'class': 'official_historical_expenditure_weight',
+                                          'source_id': 'DANE_ENPH_Cuadro_14',
+                                          'limitation': 'Gasto corriente 2016-2017; no ponderación IPC actual ni shock ACPM observado'}
     (out/'evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
     return summary
@@ -193,13 +214,14 @@ def main():
     ap.add_argument('--refresh', action='store_true', help='descarga fuentes oficiales en OUT/inputs')
     ap.add_argument('--source-average', action='store_true', help='usa el promedio CREG descargado como precio base')
     ap.add_argument('--creg-url', default=None, help='circular CREG específica para --refresh')
+    ap.add_argument('--enph-annex', type=Path, help='directorio de anexos ENPH descargados y verificables')
     args = ap.parse_args()
     data = args.data
     if args.refresh:
         from .sources import refresh, CREG_URL
         data = args.out/'inputs'
         refresh(data, creg_url=args.creg_url or CREG_URL)
-    s = run(args.config,data,args.out,source_average=args.source_average)
+    s = run(args.config,data,args.out,source_average=args.source_average,enph_annex=args.enph_annex)
     print(json.dumps(s,ensure_ascii=False,indent=2))
 
 if __name__ == '__main__':

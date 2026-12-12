@@ -102,16 +102,36 @@ def propagate_fixed_price(codes, coefficients, fixed_code, shock, tolerance=1e-1
     raise ValueError('el modelo de precios MIP no convergió')
 
 
+def diesel_to_sector_shock(diesel_price_shock_pct, diesel_share_of_sector):
+    """Promedio lineal condicionado a participación de diésel en el sector 33."""
+    if not math.isfinite(diesel_price_shock_pct) or diesel_price_shock_pct < -100:
+        raise ValueError('shock de diésel inválido')
+    if not math.isfinite(diesel_share_of_sector) or not 0 <= diesel_share_of_sector <= 1:
+        raise ValueError('participación de diésel inválida')
+    return diesel_price_shock_pct * diesel_share_of_sector
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, required=True, help='anexo MIP 2021 validado')
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--refinery-shock-pct', type=float, required=True,
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument('--refinery-shock-pct', type=float,
                         help='shock hipotético del precio de todo el sector de refinación')
+    choice.add_argument('--diesel-price-shock-pct', type=float,
+                        help='shock del diésel, requiere --diesel-share-of-sector')
+    parser.add_argument('--diesel-share-of-sector', type=float,
+                        help='participación supuesta del diésel dentro del valor del sector 33, entre 0 y 1')
     args = parser.parse_args()
+    if args.diesel_price_shock_pct is not None and args.diesel_share_of_sector is None:
+        parser.error('--diesel-price-shock-pct requiere --diesel-share-of-sector')
+    if args.refinery_shock_pct is not None and args.diesel_share_of_sector is not None:
+        parser.error('--diesel-share-of-sector solo se usa con --diesel-price-shock-pct')
+    sector_shock_pct = (args.refinery_shock_pct if args.refinery_shock_pct is not None
+                        else diesel_to_sector_shock(args.diesel_price_shock_pct, args.diesel_share_of_sector))
     source = args.input.read_bytes()
     codes, names, coefficients = technical_coefficients(source)
-    prices, iterations = propagate_fixed_price(codes, coefficients, '33', args.refinery_shock_pct/100)
+    prices, iterations = propagate_fixed_price(codes, coefficients, '33', sector_shock_pct/100)
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out/'mip_price_proxy.csv').open('w', encoding='utf-8', newline='') as stream:
         writer = csv.writer(stream)
@@ -124,11 +144,14 @@ def main():
                                                      for j in range(len(codes))),
               'fixed_sector_code': '33',
               'fixed_sector_scope': 'Productos de hornos de coque; refinación de petróleo y combustible nuclear',
-              'fixed_price_shock_pct': args.refinery_shock_pct, 'iterations': iterations,
-              'assumptions': ['Todos los productos del sector 33 reciben el mismo shock',
+              'fixed_price_shock_pct': sector_shock_pct,
+              'diesel_price_shock_pct': args.diesel_price_shock_pct,
+              'diesel_share_of_sector_assumed': args.diesel_share_of_sector,
+              'iterations': iterations,
+              'assumptions': ['El shock sectorial es uniforme; la participación de diésel es supuesto si se proporciona',
                               'Traslado completo de costos de insumos, demás costos constantes',
                               'Sin rezagos, sustitución ni impuestos adicionales'],
-              'interpretation': 'Escenario contable del sector completo; no impacto estimado del ACPM'}
+              'interpretation': 'Escenario contable con participación de diésel supuesta, si se proporciona; no impacto identificado del ACPM'}
     (args.out/'mip_price_proxy_metadata.json').write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(report, ensure_ascii=False, indent=2))
 

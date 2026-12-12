@@ -24,7 +24,7 @@
     "gallons_per_1000_tonne_km_after": 4.5
   },
   "inputs_sha256": {
-    "config": "2a52040301b5752e6cf80370a840044f6ed73d28456507456c463ffdc8b03c9a",
+    "config": "444b1e091ad91267015658d05ea1f7166bbd6c76c4d52cdbb618c02c08cff2f6",
     "ipc_weights.csv": "b8afe567399e2db97f7ba06318f26ca54812e4024e0b566a2b56453655395a7b",
     "creg_prices.csv": "8c253f7aa67bb9996de4a4dd2ded5e6f6f8890d0c1a2ec692f9a4b88fc5d226c"
   },
